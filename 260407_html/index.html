@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            position: relative;
+        }
+        header nav ul,
+        .header-right ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        header nav a,
+        .header-right a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        .hamburger span {
+            display: block;
+            height: 3px;
+            background: currentColor;
+            border-radius: 2px;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                padding: 12px 16px;
+            }
+            .hamburger {
+                display: flex;
+            }
+            header nav,
+            .header-right {
+                display: none;
+                width: 100%;
+            }
+            header nav.active,
+            .header-right.active {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 12px;
+                background: #fff;
+                width: 100%;
+            }
+            header nav ul,
+            .header-right ul {
+                flex-direction: column;
+                gap: 12px;
+            }
+            header nav ul li,
+            .header-right ul li {
+                width: 100%;
+            }
+            .header-right {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    test
+    <header>
+        <div class="logo">LOGO</div>
+        <button class="hamburger" aria-label="메뉴 열기" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav>
+            <ul>
+                <li><a href="#about">회사소개</a></li>
+                <li><a href="#products">제품소개</a></li>
+                <li><a href="#contact">문의 게시판</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <ul>
+                <li><a href="#login">로그인</a></li>
+                <li><a href="#signup">회원가입</a></li>
+            </ul>
+        </div>
+    </header>
+    <div></div>
+    <footer></footer>
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const nav = document.querySelector('header nav');
+        const headerRight = document.querySelector('.header-right');
+
+        hamburger.addEventListener('click', () => {
+            const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.setAttribute('aria-expanded', String(!expanded));
+            nav.classList.toggle('active');
+            headerRight.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

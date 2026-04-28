@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kia Style Header</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #111;
+            background: #fff;
+        }
+
+        .top-nav {
+            position: relative;
+            height: 58px;
+            border-bottom: 1px solid #e9e9e9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 22px;
+        }
+
+        .logo {
+            font-size: 35px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            transform: skewX(-12deg);
+            line-height: 1;
+        }
+
+        .menu {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .menu a {
+            color: #111;
+            text-decoration: none;
+        }
+
+        .hamburger {
+            display: none;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #111;
+            margin: 5px 0;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .right-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 11px;
+            color: #5f5f5f;
+        }
+
+        .lang {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-btn {
+            width: 16px;
+            height: 16px;
+            border: 1.6px solid #111;
+            border-radius: 50%;
+            background: transparent;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .search-btn::after {
+            content: "";
+            position: absolute;
+            width: 7px;
+            height: 1.6px;
+            background: #111;
+            right: -5px;
+            bottom: -2px;
+            transform: rotate(45deg);
+            transform-origin: center;
+        }
+
+        @media (max-width: 768px) {
+            .top-nav {
+                padding: 0 14px;
+            }
+
+            .logo {
+                font-size: 30px;
+            }
+
+            .hamburger {
+                display: block;
+                position: relative;
+                z-index: 30;
+            }
+
+            .right-actions {
+                display: none;
+            }
+
+            .main-nav {
+                display: block;
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: min(78vw, 320px);
+                height: 100vh;
+                background: #fff;
+                border-left: 1px solid #e9e9e9;
+                z-index: 20;
+                transform: translateX(100%);
+                transition: transform 0.25s ease;
+                padding-top: 72px;
+            }
+
+            .drawer-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.35);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.25s ease, visibility 0.25s ease;
+                z-index: 15;
+            }
+
+            .main-nav .menu {
+                flex-direction: column;
+                gap: 0;
+                padding: 8px 0 16px;
+            }
+
+            .main-nav .menu li a {
+                display: block;
+                padding: 14px 18px;
+            }
+
+            .top-nav.mobile-open .main-nav {
+                transform: translateX(0);
+            }
+
+            .top-nav.mobile-open .drawer-backdrop {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .top-nav.mobile-open .hamburger span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .top-nav.mobile-open .hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .top-nav.mobile-open .hamburger span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-nav">
+        <div class="logo" aria-label="Kia logo">KIA</div>
+
+        <nav class="main-nav" aria-label="Main menu">
+            <ul class="menu">
+                <li><a href="#">회사소개</a></li>
+                <li><a href="#">제품소개</a></li>
+                <li><a href="#">온라인문의</a></li>
+                <li><a href="#">게시판</a></li>
+            </ul>
+        </nav>
+        <button class="drawer-backdrop" type="button" aria-label="메뉴 닫기"></button>
+
+        <div class="right-actions">
+            <div class="lang" aria-label="Language selector">
+                <span>KR</span>
+                <span>|</span>
+                <span>EN</span>
+            </div>
+            <button class="search-btn" type="button" aria-label="Search"></button>
+        </div>
+
+        <button class="hamburger" type="button" aria-label="메뉴 열기" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <script>
+        const header = document.querySelector(".top-nav");
+        const hamburger = document.querySelector(".hamburger");
+        const backdrop = document.querySelector(".drawer-backdrop");
+        const drawerLinks = document.querySelectorAll(".main-nav a");
+
+        const toggleMenu = (forceOpen) => {
+            const isOpen =
+                typeof forceOpen === "boolean"
+                    ? forceOpen
+                    : !header.classList.contains("mobile-open");
+
+            header.classList.toggle("mobile-open", isOpen);
+            hamburger.setAttribute("aria-expanded", String(isOpen));
+            hamburger.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+            document.body.style.overflow = isOpen ? "hidden" : "";
+        };
+
+        hamburger.addEventListener("click", () => {
+            toggleMenu();
+        });
+
+        backdrop.addEventListener("click", () => toggleMenu(false));
+        drawerLinks.forEach((link) => {
+            link.addEventListener("click", () => toggleMenu(false));
+        });
+    </script>
+</body>
+</html>
